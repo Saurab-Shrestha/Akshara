@@ -30,5 +30,5 @@
   "dev_path": "data/corpus_long/val.bin",
   "out_ckpt": "checkpoints/longctx_v2.pt",
   "log_dir": "logs/longctx_v2",
-  "hf_repo": "Saurab0/akshara-pretrain-v2"
+  "hf_repo": "RanjanaLabs/akshara-pretrain-v2"
 }

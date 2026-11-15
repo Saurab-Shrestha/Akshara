@@ -159,7 +159,7 @@ class PretrainConfig(ModelConfig):
     # Durable backup: if set (e.g. "username/akshara-pretrain"), every saved
     # checkpoint is also uploaded to this HF Hub repo. Survives the training
     # machine dying. Requires `huggingface-cli login` on the box first.
-    hf_repo: Optional[str] = None   # set per run config, e.g. "Saurab0/akshara-pretrain-v2" (case-sensitive!)
+    hf_repo: Optional[str] = None   # set per run config, e.g. "RanjanaLabs/akshara-pretrain-v2" (case-sensitive!)
 
 
 # ---------------------------------------------------------------------------

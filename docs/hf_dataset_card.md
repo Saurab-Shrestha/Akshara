@@ -60,7 +60,7 @@ Each corpus version is a git tag of this repo. `main` holds the latest.
 
 ```python
 from huggingface_hub import hf_hub_download
-path = hf_hub_download("Saurab0/akshara-corpus", "train.bin", repo_type="dataset", revision="v6")
+path = hf_hub_download("RanjanaLabs/akshara-corpus", "train.bin", repo_type="dataset", revision="v6")
 ```
 
 ## Files
@@ -71,6 +71,8 @@ path = hf_hub_download("Saurab0/akshara-corpus", "train.bin", repo_type="dataset
 | `val.bin` | 35,566,980 tokens, flat `uint16` |
 | `val.jsonl` | The validation documents as text: `{"text": ..., "lang": "<ISO 639-3>"}` |
 | `tokenizer/` | 48k byte-level BPE (`tokenizer.json`, `tokenizer_config.json`) |
+
+The WSD decay set (1,113,317,653 tokens of FineWeb-2 ne, FineWeb-Edu, FineMath, code, Cosmopedia, Wikipedia and BPCC) lives in the companion repo `RanjanaLabs/akshara-corpus-anneal` with the same layout.
 
 Every document is packed as `<|bos|> … <|eos|>` and documents are
 concatenated. Read with:
@@ -161,7 +163,7 @@ AI training were excluded.
 All steps are scripted in the Akshara repo:
 
 ```bash
-TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=Saurab0/akshara-corpus \
+TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=RanjanaLabs/akshara-corpus \
     nohup caffeinate -is scripts/build_corpus.sh > logs/build_v6.log 2>&1 &
 ```
 

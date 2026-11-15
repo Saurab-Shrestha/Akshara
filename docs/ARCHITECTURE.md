@@ -15,7 +15,7 @@ A small multimodal LLM built from scratch. Its first job is Devanagari + English
 > recognizer ourselves, and use the existing models/datasets as baselines and
 > teachers, not as things to out-perform.
 
-> **Status:** v1 language pretrain is **complete** (`Saurab0/akshara-pretrain`,
+> **Status:** v1 language pretrain is **complete** (`RanjanaLabs/akshara-pretrain`,
 > ~540M tokens, dev ppl ≈ 6.7). v2 code for corpus → tokenizer → pack →
 > pretrain is done and smoke-tested; the v2 pretrain run is next.
 
@@ -196,7 +196,7 @@ flowchart LR
 **Stage 1 result:** trained on a Lightning.ai A100 with the FLA kernel to step
 5400 (~540M tokens). Language eval: fluent Nepali (formal register + dates +
 code-switching all correct), functional-but-repetitive English, and both
-perplexity minimal-pair tests pass. Checkpoint: `Saurab0/akshara-pretrain`.
+perplexity minimal-pair tests pass. Checkpoint: `RanjanaLabs/akshara-pretrain`.
 
 **Why lines before paragraphs (2A → 2B):** Pix2Struct
 ([arXiv:2210.03347](https://arxiv.org/abs/2210.03347)) showed that a
@@ -318,13 +318,13 @@ akshara/
   once): the training box's disk and conda env do **not** survive a session
   end. So:
   - **Back up to HF every checkpoint** (`hf_repo` in the run config — v2:
-    `Saurab0/akshara-pretrain-v2`; it defaults to off so smoke runs never upload,
+    `RanjanaLabs/akshara-pretrain-v2`; it defaults to off so smoke runs never upload,
     write-scoped token, `huggingface-cli login`). The HF namespace is
-    **case-sensitive** (`Saurab0` ≠ `saurab0`).
+    **case-sensitive** (`RanjanaLabs` ≠ `ranjanaLabs`).
   - **Install `flash-linear-attention` on each GPU machine** for speed (v1
     checkpoints also need it to load; v2 weights load anywhere).
   - **Download the packed corpus each session** from the private
-    `Saurab0/akshara-corpus` dataset (it's not persisted on the box).
+    `RanjanaLabs/akshara-corpus` dataset (it's not persisted on the box).
   - On a **free-tier allowance**, measure tok/s early and **set `train_steps`
     so the WSD decay lands inside the budget**; the pre-decay checkpoint lets a
     finished run be extended later.

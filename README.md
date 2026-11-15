@@ -4,7 +4,7 @@
 
 > **This is a learning project.** The goal is to understand every stage of how a multimodal LLM is built: tokenizer, language pretraining, vision alignment, instruction tuning. We build and train everything ourselves except the vision backbone (pretrained DINOv2). Existing models (PaddleOCR-VL, Qwen-VL) are baselines and teachers, not replacements.
 
-> **Status:** v1 language pretrain ✅ done (`Saurab0/akshara-pretrain`, dev ppl ≈ 6.7). It showed that Qwen's borrowed 248k vocab ate most of the compute and that the model was under-trained on repeated data. **v2 is in progress:** own 48k tokenizer, 443M decoder, Muon, QK-norm, and a 3B+ token corpus. Code for stages 0–3 is done and smoke-tested; next step is building the corpus and running the pretrain.
+> **Status:** v1 language pretrain ✅ done (`RanjanaLabs/akshara-pretrain`, dev ppl ≈ 6.7). It showed that Qwen's borrowed 248k vocab ate most of the compute and that the model was under-trained on repeated data. **v2 is in progress:** own 48k tokenizer, 443M decoder, Muon, QK-norm, and a 3B+ token corpus. Code for stages 0–3 is done and smoke-tested; next step is building the corpus and running the pretrain.
 
 **Plan: [docs/ROADMAP_V2.md](docs/ROADMAP_V2.md)** · Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · OCR data plan: [docs/OCR_FINETUNE_PLAN.md](docs/OCR_FINETUNE_PLAN.md)
 
@@ -102,7 +102,7 @@ python scripts/collect_nepali.py               # all five -> data/nepali/*.jsonl
 
 # 0b–2. one command: corpus → (tokenizer, only if missing) → packed .bin → private HF dataset.
 #     Resumable per source; a watchdog restarts the data step if an HF stream hangs.
-TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=Saurab0/akshara-corpus \
+TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=RanjanaLabs/akshara-corpus \
     nohup caffeinate -is scripts/build_corpus.sh > logs/build_v6.log 2>&1 &
 #     The 48k tokenizer was trained once on corpus_v5 and is committed (tokenizer/akshara-bpe/);
 #     RETRAIN_TOKENIZER=1 retrains it (new ids: old checkpoints become incompatible).
@@ -113,7 +113,7 @@ PYTHONPATH=. python scripts/prepare_data.py --mix anneal --no_minority --total_c
     --nepali_share 0.10 --out_dir data/corpus_anneal
 PYTHONPATH=. python scripts/tokenize_corpus.py --input data/corpus_anneal/train.jsonl
 
-# 3. pretrain (multi-session; every checkpoint backed up to Saurab0/akshara-pretrain-v2)
+# 3. pretrain (multi-session; every checkpoint backed up to RanjanaLabs/akshara-pretrain-v2)
 PYTHONPATH=. python scripts/pretrain.py --config configs/a100_pretrain_v2.json      # A100, bf16
 #    or configs/kaggle_t4_pretrain_v2.json (T4/P100, fp16 + GradScaler). Don't mix fp16/bf16 in one run.
 #    resume: --resume checkpoints/pretrain_v2.pt   (or --resume auto: local file, else pull from hf_repo)
@@ -198,20 +198,20 @@ v1 was trained on a Lightning.ai A100, and v2 targets the same. Cloud boxes are 
 disk and installed packages do **not** survive a session ending. The playbook
 that keeps a run safe (learned after losing a 9h run):
 
-- **Back up every checkpoint to HF** (`hf_repo` in the run config, e.g. `Saurab0/akshara-pretrain-v2`). The
+- **Back up every checkpoint to HF** (`hf_repo` in the run config, e.g. `RanjanaLabs/akshara-pretrain-v2`). The
   namespace is **case-sensitive** and the token must be **write**-scoped.
 - **Install `flash-linear-attention`** on each GPU machine for speed. v2 GDN
   weights (`gdn_impl: native`) load and run anywhere, CPU and Mac included;
   only v1 checkpoints (`gdn_impl: fla_layer`) need FLA to load.
 - **Corpus isn't persisted on the box.** Download `train.bin` / `val.bin` from the
-  private `Saurab0/akshara-corpus` dataset (tag `v6`) each session.
+  private `RanjanaLabs/akshara-corpus` dataset (tag `v6`) each session.
 - On a free-tier allowance, **measure tok/s early and set `train_steps`** so the
   WSD decay lands inside the budget, and keep the pre-decay checkpoint to extend later.
 
 Pull the trained model anywhere:
 
 ```bash
-huggingface-cli download Saurab0/akshara-pretrain pretrain_a100_v4.pt --local-dir checkpoints
+huggingface-cli download RanjanaLabs/akshara-pretrain pretrain_a100_v4.pt --local-dir checkpoints
 ```
 
 ---

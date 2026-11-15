@@ -21,7 +21,7 @@
   "dev_path": "data/corpus_v6/val.bin",
   "out_ckpt": "checkpoints/pretrain_v2.pt",
   "log_dir": "logs/pretrain_v2",
-  "hf_repo": "Saurab0/akshara-pretrain-v2",
+  "hf_repo": "RanjanaLabs/akshara-pretrain-v2",
   "schedule": "wsd",
   "decay_frac": 0.15,
   "anneal_path": "data/corpus_anneal/train.bin",

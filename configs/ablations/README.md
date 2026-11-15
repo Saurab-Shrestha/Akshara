@@ -7,7 +7,7 @@ scale, drop it. If it helps, keep it for the 443M run.
 
 The proxy is 148M parameters (768 wide, 16 layers), trained on 1B tokens of
 `corpus_v6` with the full v2 recipe (`base.json`). Each run takes about 2.5–7
-A100-hours. Checkpoints are backed up to the private `Saurab0/akshara-ablations` repo.
+A100-hours. Checkpoints are backed up to the private `RanjanaLabs/akshara-ablations` repo.
 
 | Run | Changes | Question |
 |---|---|---|

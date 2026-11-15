@@ -13,7 +13,7 @@ building the language model ourselves instead of borrowing one.
 
 ## 1. Why v2 (what v1 taught us)
 
-v1 (Stage 1, finished, HF `Saurab0/akshara-pretrain`) worked — dev ppl ≈ 6.7,
+v1 (Stage 1, finished, HF `RanjanaLabs/akshara-pretrain`) worked — dev ppl ≈ 6.7,
 fluent Nepali. Measuring it showed where the compute went:
 
 | Finding | Number | Consequence |
@@ -56,7 +56,7 @@ Code: `scripts/train_tokenizer.py`, `scripts/tokenize_corpus.py`,
  0. Corpus        prepare_data.py        → data/corpus_v6/{train,val}.jsonl  (build_corpus.sh runs 0–2 + upload)
  1. Tokenizer     train_tokenizer.py     → tokenizer/akshara-bpe/  (trained once on corpus_v5, committed)
  2. Pack          tokenize_corpus.py     → data/corpus_v6/{train,val}.bin
- 3. Pretrain      pretrain.py            → Saurab0/akshara-pretrain-v2    (decoder only, 2k context)
+ 3. Pretrain      pretrain.py            → RanjanaLabs/akshara-pretrain-v2    (decoder only, 2k context)
  3b. Long context pretrain.py            → 16k context
  4. Align         [to build]             → connector learns vision → token space
  5. Instruct      [to build]             → chat, VQA, doc QA, OCR
@@ -111,7 +111,7 @@ Data provenance, filters, audit and licensing are tracked in
 **[DATASHEET.md](DATASHEET.md)**, which is the basis for the dataset card and paper.
 
 ```bash
-TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=Saurab0/akshara-corpus \
+TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=RanjanaLabs/akshara-corpus \
     nohup caffeinate -is scripts/build_corpus.sh > logs/build_v6.log 2>&1 &
 ```
 30e9 chars ≈ 7.6B tokens (3.9 chars/token measured on corpus_v5) ≈ 60 GB of
@@ -159,7 +159,7 @@ hashes, 14 bands × 8) and writes a drop list for `tokenize_corpus.py --skip_lin
 ```bash
 pip install flash-linear-attention && huggingface-cli login
 PYTHONPATH=. python scripts/pretrain.py --config configs/a100_pretrain_v2.json
-# new session: pull pretrain_v2.pt from Saurab0/akshara-pretrain-v2, then
+# new session: pull pretrain_v2.pt from RanjanaLabs/akshara-pretrain-v2, then
 PYTHONPATH=. python scripts/pretrain.py --config configs/a100_pretrain_v2.json \
     --resume checkpoints/pretrain_v2.pt
 ```

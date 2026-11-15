@@ -1,5 +1,5 @@
 {
-  "_comment": "v1 (HISTORICAL, finished → HF Saurab0/akshara-pretrain step 5400). Pins the v1 architecture over the v2 base.json so the run stays reproducible. A100 40GB pretrain — bf16. Trimmed to fit ~10h allowance at measured ~20k tok/s: 6500 steps x 98k tok = ~640M tokens (~8.9h), cosine lands fully on min_lr. 8x24 keeps the 248k-vocab logits within 40GB.",
+  "_comment": "v1 (HISTORICAL, finished → HF RanjanaLabs/akshara-pretrain step 5400). Pins the v1 architecture over the v2 base.json so the run stays reproducible. A100 40GB pretrain — bf16. Trimmed to fit ~10h allowance at measured ~20k tok/s: 6500 steps x 98k tok = ~640M tokens (~8.9h), cosine lands fully on min_lr. 8x24 keeps the 248k-vocab logits within 40GB.",
   "n_embed": 768,
   "n_heads": 12,
   "n_kv_heads": 3,
@@ -28,6 +28,6 @@
   "dev_path": "data/corpus_v4/val.jsonl",
   "out_ckpt": "checkpoints/pretrain_a100_v4.pt",
   "log_dir": "logs/pretrain_a100_v4",
-  "hf_repo": "Saurab0/akshara-pretrain",
+  "hf_repo": "RanjanaLabs/akshara-pretrain",
   "gdn_impl": "fla_layer"
 }

@@ -36,6 +36,6 @@
   "save_every": 500,
   "train_path": "data/corpus_v6/train.bin",
   "dev_path": "data/corpus_v6/val.bin",
-  "hf_repo": "Saurab0/akshara-ablations",
+  "hf_repo": "RanjanaLabs/akshara-ablations",
   "gdn_impl": "native"
 }

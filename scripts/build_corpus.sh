@@ -4,18 +4,18 @@
 #   nohup caffeinate -is scripts/build_corpus.sh > logs/build_v5.log 2>&1 &
 #
 # Env overrides: SKIP_CORPUS=1 (reuse an assembled $OUT/train.jsonl), TOTAL_CHARS (default 12e9 ≈ 3.4B tokens), NEPALI_SHARE (0.20),
-# OUT (data/corpus_v5), HF_REPO (Saurab0/akshara-corpus-v5), SAMPLE_BYTES (1e9:
-# PREP_ARGS: extra prepare_data.py flags, e.g. the anneal set:
-#   PREP_ARGS="--mix anneal --no_minority" TOTAL_CHARS=4.5e9 NEPALI_SHARE=0.10 OUT=data/corpus_anneal HF_REPO=Saurab0/akshara-corpus-anneal
+# OUT (data/corpus_v6), HF_REPO (RanjanaLabs/akshara-corpus), SAMPLE_BYTES (1e9:
 # tokenizer sample, sized for a 16 GB machine).
+# PREP_ARGS: extra prepare_data.py flags, e.g. the anneal set:
+#   PREP_ARGS="--mix anneal --no_minority" TOTAL_CHARS=4.5e9 NEPALI_SHARE=0.10 OUT=data/corpus_anneal HF_REPO=RanjanaLabs/akshara-corpus-anneal
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONPATH=.
 
 TOTAL_CHARS=${TOTAL_CHARS:-12e9}
 NEPALI_SHARE=${NEPALI_SHARE:-0.20}
-OUT=${OUT:-data/corpus_v5}
-HF_REPO=${HF_REPO:-Saurab0/akshara-corpus-v5}
+OUT=${OUT:-data/corpus_v6}
+HF_REPO=${HF_REPO:-RanjanaLabs/akshara-corpus}
 SAMPLE_BYTES=${SAMPLE_BYTES:-1e9}
 PY=venv/bin/python
 step() { echo; echo "=== $(date '+%F %T') $*"; }

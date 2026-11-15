@@ -47,7 +47,7 @@ Crop image (448×448)
     "नेपाल राम्रो देश हो"
 ```
 
-**Status:** v1 pretrain ✅ done (`Saurab0/akshara-pretrain`). v2 code for stages 0–3 is ready, and the v2 pretrain run is next.
+**Status:** v1 pretrain ✅ done (`RanjanaLabs/akshara-pretrain`). v2 code for stages 0–3 is ready, and the v2 pretrain run is next.
 
 ---
 

@@ -5,12 +5,12 @@
 > Mozhi-LR, heiDATA eval, synthetic supplement, teacher baselines) is still the
 > plan for the **OCR task inside stage 5 instruction tuning**. Its decoder
 > references (`pretrain_a100_v4.pt`, Qwen vocab, 16 layers) are v1. Use the v2
-> decoder (`Saurab0/akshara-pretrain-v2`) instead. `train_ocr.py` does not
+> decoder (`RanjanaLabs/akshara-pretrain-v2`) instead. `train_ocr.py` does not
 > back up to HF yet, so add that before any long run.
 
 
 Status as of this doc: **Stage 1 (language pretrain) is DONE.** The decoder
-prior lives at `Saurab0/akshara-pretrain` on HF (step 5400, ~540M tokens, dev
+prior lives at `RanjanaLabs/akshara-pretrain` on HF (step 5400, ~540M tokens, dev
 ppl ≈ 6.7; strong Nepali, functional English — see the language-eval results).
 This document covers turning that language prior into a crop **recognizer**.
 
@@ -131,7 +131,7 @@ PYTHONPATH=. python scripts/train_ocr.py \
     --config configs/ocr_finetune.json \
     --pretrain_ckpt checkpoints/pretrain_a100_v4.pt \
     --train_path data/crops/lines/data.jsonl \
-    --hf_repo Saurab0/akshara-ocr \
+    --hf_repo RanjanaLabs/akshara-ocr \
     --device cuda
 
 # Stage 2B — continue from 2A on paragraph crops
@@ -139,22 +139,22 @@ PYTHONPATH=. python scripts/train_ocr.py \
     --config configs/ocr_finetune.json \
     --pretrain_ckpt checkpoints/ocr_2a.pt \
     --train_path data/crops/paras/data.jsonl \
-    --hf_repo Saurab0/akshara-ocr --device cuda
+    --hf_repo RanjanaLabs/akshara-ocr --device cuda
 
 # Stage 3 — real data, low LR
 PYTHONPATH=. python scripts/train_ocr.py \
     --config configs/ocr_finetune.json \
     --pretrain_ckpt checkpoints/ocr_2b.pt \
     --train_path data/crops/real/data.jsonl \
-    --lr 3e-5 --hf_repo Saurab0/akshara-ocr --device cuda
+    --lr 3e-5 --hf_repo RanjanaLabs/akshara-ocr --device cuda
 ```
 
 **Carry over the lessons from Stage 1:**
-- **HF backup from step 0** — `--hf_repo Saurab0/akshara-ocr` + `huggingface-cli
+- **HF backup from step 0** — `--hf_repo RanjanaLabs/akshara-ocr` + `huggingface-cli
   login` on the box. Lightning wipes the disk on session end; only HF survives.
 - **Reinstall `flash-linear-attention==0.5.1` every session** (conda env is per
   machine, not persistent) — the decoder's GDN weights need FLA to load.
-- **Set the HF repo namespace exactly `Saurab0`** (case-sensitive) with a
+- **Set the HF repo namespace exactly `RanjanaLabs`** (case-sensitive) with a
   **write**-scoped token.
 - **Fit the free A100 allowance** — measure tok/s early, trim step count for a
   clean cosine landing rather than a mid-schedule kill.
