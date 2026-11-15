@@ -102,7 +102,7 @@ python scripts/collect_nepali.py               # all five -> data/nepali/*.jsonl
 
 # 0b–2. one command: corpus → (tokenizer, only if missing) → packed .bin → private HF dataset.
 #     Resumable per source; a watchdog restarts the data step if an HF stream hangs.
-TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=Saurab0/akshara-corpus-v6 \
+TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=Saurab0/akshara-corpus \
     nohup caffeinate -is scripts/build_corpus.sh > logs/build_v6.log 2>&1 &
 #     The 48k tokenizer was trained once on corpus_v5 and is committed (tokenizer/akshara-bpe/);
 #     RETRAIN_TOKENIZER=1 retrains it (new ids: old checkpoints become incompatible).
@@ -204,7 +204,7 @@ that keeps a run safe (learned after losing a 9h run):
   weights (`gdn_impl: native`) load and run anywhere, CPU and Mac included;
   only v1 checkpoints (`gdn_impl: fla_layer`) need FLA to load.
 - **Corpus isn't persisted on the box.** Download `train.bin` / `val.bin` from the
-  private `Saurab0/akshara-corpus-v6` dataset each session.
+  private `Saurab0/akshara-corpus` dataset (tag `v6`) each session.
 - On a free-tier allowance, **measure tok/s early and set `train_steps`** so the
   WSD decay lands inside the budget, and keep the pre-decay checkpoint to extend later.
 

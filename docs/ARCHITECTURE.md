@@ -324,7 +324,7 @@ akshara/
   - **Install `flash-linear-attention` on each GPU machine** for speed (v1
     checkpoints also need it to load; v2 weights load anywhere).
   - **Download the packed corpus each session** from the private
-    `Saurab0/akshara-corpus-v6` dataset (it's not persisted on the box).
+    `Saurab0/akshara-corpus` dataset (it's not persisted on the box).
   - On a **free-tier allowance**, measure tok/s early and **set `train_steps`
     so the WSD decay lands inside the budget**; the pre-decay checkpoint lets a
     finished run be extended later.

@@ -1,11 +1,11 @@
-# Datasheet — Akshara Corpus (working name)
+# Datasheet — Akshara Corpus
 
 A text corpus for Nepali, English and the languages of Nepal, built to train
 Akshara's tokenizer and language model. Format follows *Datasheets for
 Datasets* (Gebru et al., 2021). This file is the source for the dataset card
 and the dataset paper — **update it as the data is built**, not afterwards.
 
-Status: **draft, 2026-11-13.** Full build `corpus_v5` done: 12.58B chars, 3.19B train tokens (48k tokenizer), superseded by v6 and deleted (local and HF) 2026-11-15. `corpus_v6` done 2026-11-13: 28.72B chars, 9,806,777 train docs, 7,118,465,920 train tokens + 35.6M val tokens, private HF repo `Saurab0/akshara-corpus-v6`. Numbers marked TODO come from the full build
+Status: **draft, 2026-11-13.** Full build `corpus_v5` done: 12.58B chars, 3.19B train tokens (48k tokenizer), superseded by v6 and deleted (local and HF) 2026-11-15. `corpus_v6` done 2026-11-13: 28.72B chars, 9,806,777 train docs, 7,118,465,920 train tokens + 35.6M val tokens, private HF repo `Saurab0/akshara-corpus`. Numbers marked TODO come from the full build
 (`scripts/prepare_data.py`) and from the native-speaker audit (§3.6).
 
 ---
@@ -178,7 +178,7 @@ blocking AI crawlers) are **excluded unless the publisher gives written permissi
 also restrict commercial use of the resulting model. Revisit before any
 commercial use.
 
-- **Where:** Hugging Face dataset repo (currently private `Saurab0/akshara-corpus-v6`, packed tokens + tokenizer only), plus the rebuild scripts in this repo.
+- **Where:** Hugging Face dataset repo (currently private `Saurab0/akshara-corpus`, packed tokens + tokenizer only; versions are git tags, card in `docs/hf_dataset_card.md`), plus the rebuild scripts in this repo.
 - **License:** follows the most restrictive license in each subset: ODC-By for the FineWeb
   family, CC BY-SA 4.0 for Wikipedia. Subsets that can't be redistributed
   (some Bible translations, archives) ship as **rebuild scripts only**.

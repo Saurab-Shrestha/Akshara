@@ -111,7 +111,7 @@ Data provenance, filters, audit and licensing are tracked in
 **[DATASHEET.md](DATASHEET.md)**, which is the basis for the dataset card and paper.
 
 ```bash
-TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=Saurab0/akshara-corpus-v6 \
+TOTAL_CHARS=30e9 NEPALI_SHARE=0.12 OUT=data/corpus_v6 HF_REPO=Saurab0/akshara-corpus \
     nohup caffeinate -is scripts/build_corpus.sh > logs/build_v6.log 2>&1 &
 ```
 30e9 chars ≈ 7.6B tokens (3.9 chars/token measured on corpus_v5) ≈ 60 GB of
