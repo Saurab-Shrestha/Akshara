@@ -166,7 +166,7 @@ PYTHONPATH=. python scripts/pretrain.py --config configs/a100_pretrain_v2.json \
 
 Recipe: Muon (`adjust_lr_fn="match_rms_adamw"`, so one lr drives both
 optimizers), wd 0.1, 98k tokens/step (4 × 2048 × 12), bf16 + FLA,
-90k steps ≈ 8.9B tokens on `corpus_v6`. No weight decay on the tied embedding,
+90k steps ≈ 8.85B tokens: the flat 85% (76.5k steps, 7.5B tokens) is ≈1.06 epochs of `corpus_v6` (7.12B tokens), the last 15% runs on the anneal set. No weight decay on the tied embedding,
 z-loss 1e-5, random 2048-token windows (sequence-level shuffle) — all per the
 [Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook).
 **WSD schedule:** 2k warmup (~2%), flat at

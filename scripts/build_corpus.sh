@@ -5,6 +5,8 @@
 #
 # Env overrides: SKIP_CORPUS=1 (reuse an assembled $OUT/train.jsonl), TOTAL_CHARS (default 12e9 ≈ 3.4B tokens), NEPALI_SHARE (0.20),
 # OUT (data/corpus_v5), HF_REPO (Saurab0/akshara-corpus-v5), SAMPLE_BYTES (1e9:
+# PREP_ARGS: extra prepare_data.py flags, e.g. the anneal set:
+#   PREP_ARGS="--mix anneal --no_minority" TOTAL_CHARS=4.5e9 NEPALI_SHARE=0.10 OUT=data/corpus_anneal HF_REPO=Saurab0/akshara-corpus-anneal
 # tokenizer sample, sized for a 16 GB machine).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -26,7 +28,7 @@ step "1/4 corpus ($TOTAL_CHARS chars) -> $OUT"
 # so on a stall (no file under $OUT written for STALL_MIN minutes) kill and rerun.
 STALL_MIN=${STALL_MIN:-15}
 for attempt in $(seq 1 30); do
-    $PY -u scripts/prepare_data.py --total_chars "$TOTAL_CHARS" --out_dir "$OUT" --nepali_share "$NEPALI_SHARE" &
+    $PY -u scripts/prepare_data.py --total_chars "$TOTAL_CHARS" --out_dir "$OUT" --nepali_share "$NEPALI_SHARE" ${PREP_ARGS:-} &
     pid=$!
     while kill -0 $pid 2>/dev/null; do
         sleep 60

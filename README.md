@@ -36,7 +36,7 @@ For full documents, pretrained Surya layout/table models split the page into reg
 
 | Stage | Script | What trains | Data | Status |
 |---|---|---|---|---|
-| 0 — Corpus | `prepare_data.py` | — | `corpus_v6`, 30B chars ≈ 7.6B tokens: FineWeb-2 ne/hi/mr/sa 35% · Nepali extras (HPLT, IndicCorp, FinePDFs, GlotCC) 12% · FineWeb-Edu 24% · code 9% + JSON/YAML/Markdown 1% · FineMath 6% · Cosmopedia 4% · Wikipedia 7% · parallel (BPCC, OPUS) 2% · plus Nepal's minority languages | building |
+| 0 — Corpus | `prepare_data.py` | — | `corpus_v6`, 28.7B chars, 7.12B train tokens (after exact + near dedup): FineWeb-2 ne/hi/mr/sa 35% · Nepali extras (HPLT, IndicCorp, FinePDFs, GlotCC) 12% · FineWeb-Edu 24% · code 9% + JSON/YAML/Markdown 1% · FineMath 6% · Cosmopedia 4% · Wikipedia 7% · parallel (BPCC, OPUS) 2% · plus Nepal's minority languages | done |
 | 1 — Tokenizer | `train_tokenizer.py` | 48k byte-level BPE | corpus sample | code ✅ |
 | 2 — Pack | `tokenize_corpus.py` | — | corpus → uint16 `.bin` | code ✅ |
 | 3 — Pretrain | `pretrain.py` | decoder | ~8.7B tokens at 2k context, WSD + anneal mix (Chinchilla ≈ 8.9B) | code ✅, **run next** |
