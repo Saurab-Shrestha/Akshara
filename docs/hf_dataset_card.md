@@ -1,5 +1,10 @@
 ---
 pretty_name: Akshara Corpus
+configs:
+  - config_name: default
+    data_files:
+      - split: validation
+        path: val.jsonl
 license: other
 license_name: mixed-per-source
 license_details: "Mixed: ODC-By 1.0 (FineWeb family), CC BY-SA 4.0 (Wikipedia), permissive per-file (code), CC0/CC-BY-4.0 (BPCC), and train-only sources (non-commercial, no-derivatives or all rights reserved). Private: not for redistribution."
