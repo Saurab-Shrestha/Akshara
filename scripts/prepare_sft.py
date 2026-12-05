@@ -22,7 +22,8 @@ SOURCES (row caps at --scale 1; license in brackets)
     aya-npi           CohereLabs/aya_dataset, Nepali rows: written by native
                       speakers, so repeated 2×                       [Apache-2.0]
     indicalign-*      ai4bharat/indic-align, npi_Deva column: Dolly, WikiHow,
-                      OASST, ShareLlama, Anudesh, Wiki-Conv/Chat, and the
+                      OASST, ShareLlama, Wiki-Conv/Chat (Anudesh
+                      has no per-language column), and the
                       HH-RLHF / Toxic-Matrix refusals, translated     [CC-BY-4.0]
     aya-collection    CohereLabs/aya_collection_language_split "nepali":
                       templated tasks (QA, summarizing, ...), translated; capped
@@ -60,7 +61,6 @@ SOURCES = {
     "indicalign-wikihow":     ("indicalign:indicalign-instruct/wikihow/wiki_how.parquet", 20_000, "npi", False),
     "indicalign-oasst":       ("indicalign:indicalign-instruct/oasst/oasst.parquet", 20_000, "npi", False),
     "indicalign-sharellama":  ("indicalign:indicalign-instruct/indicsharellama/indic_sharellama.parquet", 20_000, "npi", False),
-    "indicalign-anudesh":     ("indicalign:indicalign-instruct/anudesh/anudesh1.parquet", 10_000, "npi", False),
     "indicalign-wikiconv":    ("indicalign:indicalign-instruct/wiki_conv/wiki_conv.parquet", 10_000, "npi", False),
     "indicalign-wikichat":    ("indicalign:indicalign-instruct/wiki_chat/wiki_chat_0000_of_0031.parquet", 10_000, "npi", False),
     "indicalign-hhrlhf":      ("indicalign:indicalign-toxic/hhrlhf/hh-rlhf.parquet", 5_000, "npi", False),
@@ -151,8 +151,8 @@ def load_aya_collection(cap):
 def load_alpaca_npi(cap):
     from datasets import load_dataset
     for r in load_dataset("Saugatkafley/alpaca-nepali-sft", split="train"):
-        prompt = r["instruction"] + (f"\n\n{r['input']}" if r.get("input") else "")
-        yield chat(prompt, r["output"])
+        prompt = (r.get("instruction") or "") + (f"\n\n{r['input']}" if r.get("input") else "")
+        yield chat(prompt, r.get("output"))                     # empty fields are dropped by valid()
 
 
 def load_bpcc(cap):
