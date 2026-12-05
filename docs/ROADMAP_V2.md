@@ -241,6 +241,27 @@ one step. `src/speculative.py` adds speculative decoding: the 148M proxy drafts
 k tokens, the 443M model checks them in one pass. Greedy output is identical to
 the 443M model's own; sampling keeps its distribution (tests/test_inference.py).
 
+### Stage 3c — Text SFT (code ready, data to build)
+
+Supervised fine-tuning of the pretrained decoder into a chat model, before any
+vision. Same loop as pretraining (`scripts/pretrain.py`, so DDP, `--resume
+auto`, `--max_hours`, W&B and HF backup all carry over) with
+`"data_format": "chat"` in `configs/sft_v2.json`:
+
+- **Data:** JSONL rows `{"messages": [{"role", "content"}], "tools": [...]}`.
+  `src/data/chat.py:encode_chat` renders ChatML (`<|im_start|>role\n…<|im_end|>`,
+  tokens already in the tokenizer) and is used by both training and inference.
+- **Loss:** assistant tokens and their `<|im_end|>` only (`-100` elsewhere), so
+  the model learns to answer and to stop.
+- **Tool calls:** Hermes/Qwen style in plain text: schemas in the system turn,
+  `<tool_call>{json}</tool_call>` from the assistant, results as role `tool`.
+- **Recipe:** `init_ckpt` = pretrained weights, fresh optimizer, same optimizer
+  as pretraining (Muon), cosine 1e-4 → 1e-5, about 2–3 epochs.
+- **Try it:** `scripts/chat.py --ckpt checkpoints/sft_v2.pt`.
+
+Next: the SFT data mix (Nepali + English chat, JSON output, tool calls,
+safety refusals), then DPO on preference pairs.
+
 ### Stage 4 — Alignment (to build)
 
 Freeze DINOv2 and the decoder; train only the connector on image–caption

@@ -26,6 +26,9 @@ CHECKPOINT FORMAT:
     }
 
 USAGE:
+    # SFT is the same loop on chat data (data_format "chat", init_ckpt = the pretrained weights):
+    PYTHONPATH=. python scripts/pretrain.py --config configs/sft_v2.json --resume auto
+
     # Full pretraining:
     PYTHONPATH=. python scripts/pretrain.py --config configs/pretrain.json
 
@@ -371,17 +374,16 @@ def main() -> None:
     elif n_gpus > 1:
         print(f"[pretrain] {n_gpus}× GPU — DataParallel. Faster: torchrun --nproc_per_node {n_gpus} scripts/pretrain.py ...")
         model = nn.DataParallel(model)
-        print(f"[pretrain] {n_gpus}× GPU detected — using DataParallel (effective batch ×{n_gpus})")
-        model = nn.DataParallel(model)
     raw_model = unwrap(model)  # for state_dict saving
 
     # --- data ---
+    chat = cfg.data_format == "chat"
     cur_path = data_path_at(start_step, cfg)
     train_loader = get_text_dataloader(
-        cur_path, tokenizer, cfg.batch_size, cfg.max_seq_len, shuffle=True, distributed=ddp
+        cur_path, tokenizer, cfg.batch_size, cfg.max_seq_len, shuffle=True, distributed=ddp, chat=chat
     )
     dev_loader = get_text_dataloader(
-        cfg.dev_path, tokenizer, cfg.batch_size, cfg.max_seq_len, shuffle=False
+        cfg.dev_path, tokenizer, cfg.batch_size, cfg.max_seq_len, shuffle=False, chat=chat
     ) if master and os.path.exists(cfg.dev_path) else None
 
     epoch = 0
@@ -447,7 +449,7 @@ def main() -> None:
             print(f"[pretrain] step {step}: LR decay starts, switching data {cur_path} → {path}")
             cur_path = path
             train_loader = get_text_dataloader(path, tokenizer, cfg.batch_size, cfg.max_seq_len,
-                                               shuffle=True, distributed=ddp)
+                                               shuffle=True, distributed=ddp, chat=chat)
             train_iter = iter(train_loader)
 
         optimizer.zero_grad(set_to_none=True)

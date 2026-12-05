@@ -126,6 +126,7 @@ def get_text_dataloader(
     shuffle: bool = True,
     num_workers: int = 0,
     distributed: bool = False,
+    chat: bool = False,
 ) -> DataLoader:
     """
     Factory that wraps TextDataset in a DataLoader.
@@ -144,12 +145,18 @@ def get_text_dataloader(
         num_workers: Parallel workers for the DataLoader.
         distributed: DDP: each rank reads its own disjoint shard of windows
                      (call loader.sampler.set_epoch(e) to reshuffle per epoch).
+        chat:        SFT conversations ({"messages": [...]}, see src/data/chat.py):
+                     loss on assistant tokens only, batches padded to their longest row.
 
     Returns:
         A DataLoader that yields (input_ids, targets) batches of shape
         [batch_size, max_seq_len].
     """
-    if path.endswith(".bin"):
+    collate = None
+    if chat:
+        from src.data.chat import ChatDataset, pad_collate
+        dataset, collate = ChatDataset(path, tokenizer, max_seq_len), pad_collate
+    elif path.endswith(".bin"):
         dataset = PackedTokenDataset(path, max_seq_len=max_seq_len)
     else:
         dataset = TextDataset(path, tokenizer, max_seq_len=max_seq_len)
@@ -163,6 +170,7 @@ def get_text_dataloader(
         shuffle=shuffle,
         sampler=sampler,
         num_workers=num_workers,
+        collate_fn=collate,
         drop_last=True,   # keeps all batches the same size — simplifies the training loop
     )
 
