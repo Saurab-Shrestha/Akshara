@@ -1,5 +1,5 @@
 {
-  "_comment": "SFT of the v2 decoder: same loop as pretraining, on chat JSONL (src/data/chat.py), loss on assistant tokens only. Starts from the pretrained weights (init_ckpt; download pretrain_v2.pt from RanjanaLabs/akshara-pretrain-v2 first) with a fresh optimizer. Same optimizer as pretraining (Muon): switching optimizers between pretrain and SFT hurts (Moonlight, 2025). Set train_steps to ~2-3 epochs: rows / (batch_size x grad_accum) x epochs. 24 GB GPUs (L4): keep gradient checkpointing on.",
+  "_comment": "SFT of the v2 decoder: same loop as pretraining, on chat JSONL (src/data/chat.py), loss on assistant tokens only. Starts from the pretrained weights (init_ckpt; download pretrain_v2.pt from RanjanaLabs/akshara-pretrain-v2 first) with a fresh optimizer. Same optimizer as pretraining (Muon): switching optimizers between pretrain and SFT hurts (Moonlight, 2025). train_steps 11000 = 2 epochs of akshara-sft-mix (348,748 rows / 64 per step x 2). 24 GB GPUs (L4): keep gradient checkpointing on.",
   "device": "cuda",
   "data_format": "chat",
   "train_path": "data/sft/train.jsonl",
@@ -10,7 +10,7 @@
   "log_dir": "logs/sft_v2",
   "batch_size": 8,
   "grad_accum": 8,
-  "train_steps": 3000,
+  "train_steps": 11000,
   "warmup_steps": 100,
   "eval_steps": 200,
   "eval_iters": 50,
