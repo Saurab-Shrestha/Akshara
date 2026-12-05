@@ -15,9 +15,9 @@ SOURCES (row caps at --scale 1; license in brackets)
                       function calls                                 [Apache-2.0]
     hermes            NousResearch/hermes-function-calling-v1: tool calls and
                       JSON-mode answers (schema in the system turn)  [Apache-2.0]
-    coconot           allenai/coconot: refuse unsafe / unanswerable requests
-                      ("original") and still answer look-alike safe ones
-                      ("contrast"), so refusals don't spread         [ODC-BY]
+    coconot           allenai/coconot "original": refuse unsafe / unanswerable
+                      requests. Its "contrast" test set (safe look-alikes)
+                      stays held out to measure over-refusal          [ODC-BY]
   Nepali
     aya-npi           CohereLabs/aya_dataset, Nepali rows: written by native
                       speakers, so repeated 2×                       [Apache-2.0]
@@ -108,9 +108,10 @@ def load_hermes(cap):
 
 def load_coconot(cap):
     from datasets import load_dataset
-    for config in ("original", "contrast"):
-        for r in load_dataset("allenai/coconot", config, split="train"):
-            yield chat(r["prompt"], r["response"])
+    # "contrast" (safe look-alikes) ships only as a test split: keep it for
+    # measuring over-refusal, never train on it.
+    for r in load_dataset("allenai/coconot", "original", split="train"):
+        yield chat(r["prompt"], r["response"])
 
 
 def load_aya_npi(cap):
