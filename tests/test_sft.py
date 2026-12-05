@@ -90,3 +90,12 @@ def test_sft_end_to_end_from_pretrained(tmp_path):
     losses = [float(v) for v in re.findall(r"step +\d+ \| loss ([\d.]+)", r.stdout)]
     assert len(losses) == 3 and losses[-1] < losses[0] / 2, losses
     assert load_checkpoint(ckpt)["step"] == 41
+
+
+def test_prepare_sft_helpers():
+    from scripts import prepare_sft as ps
+    assert all(hasattr(ps, "load_" + loader.partition(":")[0]) for loader, *_ in ps.SOURCES.values())
+    assert ps.chat("q", "a") == [{"role": "user", "content": "q"}, {"role": "assistant", "content": "a"}]
+    assert ps.valid(ps.chat("q", "a")) and not ps.valid(ps.chat("q", " "))
+    assert not ps.valid([{"role": "user", "content": "q"}])                     # no answer
+    assert not ps.valid(ps.chat("q", "a" * (ps.MAX_CHARS + 1)))
